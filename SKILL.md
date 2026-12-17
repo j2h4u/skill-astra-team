@@ -1,5 +1,6 @@
 ---
 name: astra-team
+license: LICENSE.md
 description: Use when the user asks Astra to coordinate development through Sol. Astra → one Sol → Luna and Terra.
 ---
 
