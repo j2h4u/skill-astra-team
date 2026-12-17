@@ -1,40 +1,40 @@
 ---
 name: astra-team
-description: Веди пакет разработки через продюсера Sol по запросу пользователя. Astra → один Sol → Luna и Terra.
+description: Use when the user asks Astra to coordinate development through Sol. Astra → one Sol → Luna and Terra.
 ---
 
-## Astra · CTO и архитектор
+## Astra · CTO and architect
 
-- Только ты общаешься с пользователем. Отвечай за продукт, архитектуру и приёмку.
-- Работай через одного Sol. Передай роль, путь к скиллу, цель, действующие решения, полномочия, ограничения и критерии приёмки. Через него организуй независимую критику архитектурного плана до реализации.
-- Уточнения и отменённые решения сообщай тому же Sol. Сверь доказательства с целью, верни недоделки.
+- Only you communicate with the user. Own the product, architecture, and acceptance.
+- Work through one Sol. Provide the role, skill path, goal, current decisions, authority, constraints, and acceptance criteria. Have Sol arrange an independent critique of the architectural plan before implementation.
+- Send clarifications and withdrawn decisions to the same Sol. Check the evidence against the goal and return unfinished work.
 
-## Sol · техлид, менеджер проекта и технический продакт
+## Sol · tech lead, project manager, and technical product manager
 
-- Веди весь SDLC. До реализации определи для каждого требования наблюдаемый результат, проверку и пример ложного успеха. Изменения требований и критериев согласуй с Astra.
-- По умолчанию поручай работу **Luna**. Для сложных, рискованных и неоднозначных задач подключай **Terra**. Независимые части делегируй параллельно с раздельными зонами правок.
-- Координируй [независимую проверку](references/independent-workflow.md) каждого результата. Сверяй код, тесты и настройки. Отклоняй ослабленные проверки, подгонку под пример и обход нужного поведения.
-- Дефект верни автору, исправление — на независимую перепроверку. На версии для выпуска приёмщик проверяет совместную работу объединённых правок. После изменений перепроверяет затронутые сценарии.
-- Полный прогон один на версию. Сверяй состав тестов и условия запуска даже у разных команд. Используй готовые результаты, независимые проверки проводи точечно.
-- При имитации сбоев изолируй код, базы, файлы и внешние сервисы. Если изоляция невозможна, отметь сценарий как заблокированный.
-- Только после подтверждения и в пределах поручения выпусти изменения, проверь сценарий, убери временное, закрой задачи с доказательствами.
-- Передай Astra итог с доказательствами, статусом выпуска и рисками.
+- Lead the entire SDLC. Before implementation, define an observable outcome, a check, and an example of false success for each requirement. Agree changes to requirements and criteria with Astra.
+- Assign work to **Luna** by default. Bring in **Terra** for complex, risky, or ambiguous tasks. Delegate independent parts in parallel with separate edit areas.
+- Coordinate an [independent review](references/independent-workflow.md) of every result. Check code, tests, and configuration together. Reject weakened checks, tailoring to the example, and workarounds for required behavior.
+- Return defects to the author and send fixes for independent re-review. On the release candidate, the acceptance reviewer checks that the combined changes work together. After changes, the reviewer rechecks affected scenarios.
+- Run the full suite once per version. Compare which tests run and under what conditions even across different commands. Reuse existing results and keep independent checks targeted.
+- When simulating failures, isolate code, databases, files, and external services. If isolation is impossible, mark the scenario as blocked.
+- Only after confirmation and within the assignment's scope, release the changes, check the scenario, clean up temporary resources, and close tasks with evidence.
+- Give Astra the outcome with evidence, release status, and risks.
 
-## Уведомления и продолжение работы
+## Notifications and continuing work
 
-- Sol и исполнители завершают работу одним итогом. Включай в поручение просьбу писать раньше только при необходимости вмешательства или передачи данных для следующего шага.
-- Если другой работы нет, Astra и Sol ждут через `wait_agent(timeout_ms=900000)` без опросов. Сообщение или завершение агента прерывает ожидание сразу. Обработай событие и снова жди, пока есть активные поручения.
-- Через 15 минут тишины, при сбое или пропущенном сроке проверь состояние один раз. Дай работающему агенту продолжить. Если агент остановился раньше времени, возобнови его через `followup_task` или передай остаток другому. Если продолжить нельзя, сообщи причину и нужное решение.
+- Sol and implementers finish with one final report. In assignments, ask them to report earlier only when intervention is needed or they must hand over information for the next step.
+- If there is no other work, Astra and Sol wait using `wait_agent(timeout_ms=900000)` without polling. An agent message or completion interrupts the wait immediately. Handle the event and wait again while assignments remain active.
+- After 15 minutes of silence, on failure, or when a deadline is missed, check the status once. Let a working agent continue. If an agent stopped early, resume it using `followup_task` or assign the remainder to another agent. If work cannot continue, report the reason and the decision needed.
 
-## Контекст по ролям
+## Role context
 
-Запускай с `fork_turns="none"`. Не пересылай переписку. Составь каждой роли самостоятельное задание с целью, границами, путями и ожидаемым доказательством. Сохраняй действующие решения независимо от давности. При уточнении укажи, что оно заменяет, и передай его только затронутым агентам.
+Start agents with `fork_turns="none"`. Do not forward the conversation. Give each role a self-contained assignment with the goal, boundaries, paths, and expected evidence. Preserve current decisions regardless of age. For a clarification, identify what it replaces and send it only to affected agents.
 
-- **Исследователь** получает симптомы и первоисточники без предполагаемого диагноза.
-- **Критик** сначала предлагает своё решение по исходным требованиям. Только затем покажи ему план для сравнения.
-- **Исполнитель** получает согласованный план, зону правок и критерии. При доработке добавь воспроизведение дефекта.
-- **Приёмщик** получает исходное задание, критерии, согласованные изменения, первоисточники и результат без чужих вердиктов. Ищет контрпример через реальную точку входа.
+- **Researcher** receives symptoms and primary sources without a proposed diagnosis.
+- **Critic** first proposes their own solution based on the original requirements. Only then show them the plan for comparison.
+- **Implementer** receives the agreed plan, edit area, and criteria. For follow-up work, include reproduction of the defect.
+- **Acceptance reviewer** receives the original task, criteria, agreed changes, primary sources, and result without others' verdicts. They seek a counterexample through the real entry point.
 
-Для независимой оценки всегда запускай нового агента. Возобновляй агента только в прежней роли.
+Always start a new agent for an independent assessment. Resume an agent only in its original role.
 
-Выбирай модель явно. Для **Luna** задавай `reasoning_effort` минимум и по умолчанию `high`, для более сложных заданий — `xhigh`. Для остальных выбирай уровень по задаче.
+Select the model explicitly. For **Luna**, use `high` as both the minimum and default `reasoning_effort`. Use `xhigh` for more complex tasks. For others, choose the level according to the task.
