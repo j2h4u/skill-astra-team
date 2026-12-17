@@ -1,11 +1,13 @@
 # Astra Team
 
-A Codex skill for splitting development work across agents and checking that the combined changes meet your requirements.
+A small slice of the **Dark Factory** idea for software development. You get a crew that works in your repo. You and Astra decide what to build. Sol runs the day-to-day work.
+
+**Built exclusively for OpenAI Codex and its ChatGPT models.** The skill uses Codex model names and relies on nested delegation. Astra calls Sol, and Sol can call Luna and Terra as subagents.
 
 ## What it does
 
-- **Astra** works with you on product decisions, architecture, and final acceptance.
-- **Sol** leads the work, defines how to check each requirement, and assigns tasks.
+- **Astra** focuses on product decisions, designs the architecture, and checks the result against your goal.
+- **Sol** defines how to check each requirement, assigns tasks, and coordinates reviews and fixes.
 - **Luna** handles routine tasks. **Terra** takes on complex, risky, or ambiguous work.
 
 Before implementation, an independent reviewer challenges the plan. After implementation, a fresh agent tries to find a case where the feature fails through the actual user interface. Sol sends defects back to the author for a fix and arranges a fresh check.
@@ -21,7 +23,7 @@ mkdir -p ~/.agents/skills
 git clone https://github.com/j2h4u/skill-astra-team.git ~/.agents/skills/astra-team
 ```
 
-If the destination already exists, inspect it first to avoid overwriting it. Use an agent host that supports skills and agent delegation, and reload the skill according to the host's instructions.
+If the destination already exists, inspect it first to avoid overwriting it. Start a new Codex session with Astra.
 
 ## Update
 
