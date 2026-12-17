@@ -43,4 +43,5 @@ from page two and excludes orders hidden by the filter. Stop before deployment.
 
 ## License
 
-The `references` directory includes an [MIT license](references/LICENSE).
+[PolyForm Noncommercial 1.0.0](LICENSE.md) permits use under its stated terms.
+For commercial use, request written permission from the copyright holder.
