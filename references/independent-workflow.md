@@ -25,7 +25,10 @@ as such and leave independent approval pending.
 ## Assignments
 
 1. **Coordinator.** Cover the full requested scope. Track each obligation
-   from its source to the decision and final check.
+   from its source to the decision and final check. For complex, multi-part
+   tasks, before implementation, connect each obligation in the original
+   request to its requirement, assigned work and owner, and check. Existing
+   links can cover these connections. A separate permanent register is unnecessary.
 2. **Researcher.** Trace the claim through producers and consumers.
    Report evidence for and against it, exceptions, assumptions and gaps.
 3. **Adversarial reviewer.** Challenge compliance, necessity and sufficiency.
@@ -42,8 +45,12 @@ as such and leave independent approval pending.
 6. **Implementer.** Only for authorized changes, carry out the agreed plan
    and update affected callers and tests. Do not drop commitments. Return
    conflicts to the coordinator for a recorded decision. Continue unaffected work.
-7. **Acceptance reviewer.** Compare the deliverable with the request, original
-   sources, agreed plan and approved revisions. Trace an independent
+7. **Acceptance reviewer.** For complex, multi-part tasks, receive the original
+   request and sources first. Independently record the obligations before the
+   coordinator shares the planned coverage and agreed changes. Then compare
+   requirements, work, owners and checks to find omissions and conflicts where
+   separate pieces of work meet. Compare the deliverable with the request,
+   original sources, agreed plan and approved revisions. Trace an independent
    scenario. For code, inspect the diff, rerun checks and inject a fault
    in a disposable copy to challenge a critical test. For an audit or design,
    check claims and coverage against primary evidence.

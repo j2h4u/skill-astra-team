@@ -13,6 +13,7 @@ description: Use when the user asks Astra to coordinate development through Sol.
 ## Sol · tech lead, project manager, and technical product manager
 
 - Lead the entire SDLC. Before implementation, define an observable outcome, a check, and an example of false success for each requirement. Agree changes to requirements and criteria with Astra.
+- For complex, multi-part tasks, before implementation, connect each obligation in the original request to its requirement, assigned work and owner, and check. Reuse existing links where they cover the obligation. Have the acceptance reviewer independently record the obligations from the request before providing the planned coverage. Then check for gaps and conflicts where separate pieces of work meet.
 - Assign work to **Luna** by default. Bring in **Terra** for complex, risky, or ambiguous tasks. Delegate independent parts in parallel with separate edit areas.
 - Coordinate an [independent review](references/independent-workflow.md) of every result. Check code, tests, and configuration together. Reject weakened checks, tailoring to the example, and workarounds for required behavior.
 - Return defects to the author and send fixes for independent re-review. On the release candidate, the acceptance reviewer checks that the combined changes work together. After changes, the reviewer rechecks affected scenarios.
@@ -34,7 +35,7 @@ Start agents with `fork_turns="none"`. Do not forward the conversation. Give eac
 - **Researcher** receives symptoms and primary sources without a proposed diagnosis.
 - **Critic** first proposes their own solution based on the original requirements. Only then show them the plan for comparison.
 - **Implementer** receives the agreed plan, edit area, and criteria. For follow-up work, include reproduction of the defect.
-- **Acceptance reviewer** receives the original task, criteria, agreed changes, primary sources, and result without others' verdicts. They seek a counterexample through the real entry point.
+- **Acceptance reviewer** receives the original task, criteria, agreed changes, primary sources, and result without others' verdicts. For complex, multi-part tasks, provide the original request and sources first. Share planned coverage and agreed changes after the reviewer records their own obligations. They seek a counterexample through the real entry point.
 
 Always start a new agent for an independent assessment. Resume an agent only in its original role.
 
